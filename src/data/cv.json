@@ -10,16 +10,32 @@
   "summary": "Frontend Engineering Leader with 10+ years of experience (6 working remotely) building and scaling web applications across e-commerce, IoT, Web3, AI, and sustainability platforms, including enterprise, high-traffic consumer applications for international clients. Delivered 4+ micro-frontend modules, improved Lighthouse scores from 30 to 90+, and reduced LCP by 74% (9.5s to 2.5s) on production systems supporting revenue-generating products. Mentored engineers and led senior-level technical communication across cross-functional teams, while establishing testing frameworks achieving 80% unit coverage and modernizing legacy architectures to reduce defects and complexity across distributed teams in the US, EU, and LATAM.",
   "experience": [
     {
+      "id": "exp-0",
+      "title": "Tech Lead, Payments",
+      "company": "Global sportswear brand (via PrimeIT)",
+      "location": "Porto, Portugal",
+      "startDate": "2026-06",
+      "endDate": null,
+      "description": "Tech lead of the payments engineering team (about 12 people), supporting the checkout team.",
+      "achievements": [
+        "Coordinate PrimeIT's consultant teams at the client and mentor consultants.",
+        "Maintain an AI toolkit repository used by the client's developers.",
+        "Write ADRs and CI cost and performance analyses, and work on improving the client's CI."
+      ],
+      "skills": ["Technical Leadership", "Payments", "CI/CD", "ADRs", "AI Tooling", "Mentoring"],
+      "visibility": ["all"]
+    },
+    {
       "id": "exp-1",
       "title": "Frontend Team Lead",
-      "company": "PrimeIT",
+      "company": "ipoque (via PrimeIT)",
       "location": "Porto, Portugal",
       "startDate": "2025-06",
-      "endDate": null,
-      "description": "Lead frontend architecture and engineering practices for an enterprise micro-frontend platform.",
+      "endDate": "2026-06",
+      "description": "Led frontend architecture and engineering practices for an enterprise micro-frontend platform.",
       "achievements": [
-        "Own frontend architecture for 4–5 micro-frontend modules, aligning technical decisions with lead architects to ensure scalable, consistent patterns across legacy and newly built applications.",
-        "Mentor engineers on TypeScript patterns, web components, and system design, strengthening technical ownership, code quality, and long-term team capability.",
+        "Owned frontend architecture for 4–5 micro-frontend modules, aligning technical decisions with lead architects to ensure scalable, consistent patterns across legacy and newly built applications.",
+        "Mentored engineers on TypeScript patterns, web components, and system design, strengthening technical ownership, code quality, and long-term team capability.",
         "Redesigned the code-review process using a two-tier model, eliminating days-long feedback cycles and improving PR turnaround time, merge velocity, and cross-team collaboration.",
         "Established automated testing from zero coverage, achieving 80% unit-test coverage and Playwright E2E pipelines, resulting in zero regressions and higher release confidence."
       ],
