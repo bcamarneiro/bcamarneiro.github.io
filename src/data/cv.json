@@ -214,15 +214,6 @@
   },
   "education": [
     {
-      "id": "edu-1",
-      "degree": "Master's degree, Artificial Intelligence Engineering (Evening Program)",
-      "institution": "Instituto Politécnico do Porto",
-      "location": "Porto, Portugal",
-      "startDate": "2025",
-      "endDate": null,
-      "visibility": ["all"]
-    },
-    {
       "id": "edu-2",
       "degree": "Bachelor's degree, Computer Software Engineering",
       "institution": "Instituto Superior de Engenharia de Coimbra",
