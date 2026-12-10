@@ -57,14 +57,14 @@ const structuredData = {
 <BaseLayout title="Home" description="Bruno Camarneiro - Frontend Engineering Leader with 10+ years building scalable web applications for international clients. Expert in React, Next.js, TypeScript, and distributed team leadership. Open to remote roles across US, EU, and LATAM time zones.">
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
   <!-- Hero Section -->
-  <section class="min-h-screen flex items-center relative overflow-hidden">
+  <section class="flex items-center relative overflow-hidden">
     <!-- Animated Background Pattern -->
     <div class="absolute inset-0 -z-10">
       <div class="absolute inset-0 opacity-[0.06] bg-[linear-gradient(to_right,#171614_1px,transparent_1px),linear-gradient(to_bottom,#171614_1px,transparent_1px)] animate-fade-in-pulse" style="background-size: 4rem 4rem; background-position: 25px 50px; mask-image: radial-gradient(ellipse 50% 42% at 50% 0%, #000 70%, transparent 110%);"></div>
     </div>
 
-    <div class="container-wide py-32">
-      <div class="max-w-5xl space-y-12">
+    <div class="container-wide py-10 md:py-16">
+      <div class="max-w-5xl space-y-8 md:space-y-10">
         <!-- Large Name Display -->
         <div class="space-y-6">
           <h1 class="text-6xl md:text-8xl lg:text-9xl font-light leading-[0.85] tracking-tighter">
@@ -77,8 +77,43 @@ const structuredData = {
           </div>
         </div>
 
+        <!-- CTA -->
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <a
+            href={`mailto:${cv.personal.email}`}
+            class="inline-flex items-center px-6 py-3 bg-ink text-beige rounded-lg hover:bg-ink/90 transition-colors font-medium no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige"
+          >
+            Email me
+          </a>
+          <a
+            href="/cv"
+            class="group inline-flex items-center gap-3 text-lg md:text-xl font-light text-ink no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm"
+          >
+            View Full CV
+            <span class="group-hover:translate-x-2 transition-transform text-2xl" aria-hidden="true">→</span>
+          </a>
+          <a
+            href={cv.personal.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-3 text-lg md:text-xl font-light text-graphite no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm"
+          >
+            LinkedIn
+            <span class="group-hover:translate-x-2 transition-transform text-2xl" aria-hidden="true">→</span>
+          </a>
+          <a
+            href={cv.personal.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-3 text-lg md:text-xl font-light text-graphite no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm"
+          >
+            GitHub
+            <span class="group-hover:translate-x-2 transition-transform text-2xl" aria-hidden="true">→</span>
+          </a>
+        </div>
+
         <!-- Summary -->
-        <div class="pt-8 border-t border-ink/10 max-w-3xl">
+        <div class="pt-8 md:pt-10 border-t border-ink/10 max-w-3xl">
           <p class="text-xl md:text-2xl text-graphite/90 leading-relaxed font-light">
             Extensive experience building scalable web applications for international clients.
             Leading engineering teams and implementing micro-frontend systems for e-commerce, IoT, and decentralized platforms.
@@ -99,35 +134,6 @@ const structuredData = {
             <div class="text-3xl md:text-4xl font-light text-copper mb-2">US & EU</div>
             <div class="text-sm text-graphite">Market Focus</div>
           </div>
-        </div>
-
-        <!-- CTA -->
-        <div class="flex flex-wrap gap-6 pt-12">
-          <a
-            href="/cv"
-            class="group inline-flex items-center gap-3 text-xl font-light text-ink no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm"
-          >
-            View Full CV
-            <span class="group-hover:translate-x-2 transition-transform text-2xl" aria-hidden="true">→</span>
-          </a>
-          <a
-            href={cv.personal.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group inline-flex items-center gap-3 text-xl font-light text-graphite no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm"
-          >
-            LinkedIn
-            <span class="group-hover:translate-x-2 transition-transform text-2xl" aria-hidden="true">→</span>
-          </a>
-          <a
-            href={cv.personal.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group inline-flex items-center gap-3 text-xl font-light text-graphite no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm"
-          >
-            GitHub
-            <span class="group-hover:translate-x-2 transition-transform text-2xl" aria-hidden="true">→</span>
-          </a>
         </div>
       </div>
     </div>
