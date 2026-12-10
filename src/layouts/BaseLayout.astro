@@ -21,6 +21,7 @@ const currentPath = Astro.url.pathname;
 const isActive = (path: string) => path === '/' ? currentPath === '/' : currentPath.startsWith(path);
 const navLinkClass = (path: string) => `font-medium no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige ${isActive(path) ? 'text-ink' : 'text-graphite hover:text-ink'}`;
 const navAriaCurrent = (path: string) => isActive(path) ? 'page' : undefined;
+import cv from '../data/cv.json';
 ---
 
 <!doctype html>
@@ -92,7 +93,8 @@ const navAriaCurrent = (path: string) => isActive(path) ? 'page' : undefined;
               <p class="text-sm text-graphite">Frontend Engineering Leader</p>
             </div>
           </div>
-          <div class="text-sm text-graphite">
+          <div class="text-sm text-graphite space-y-1">
+            <p><a href={`mailto:${cv.personal.email}`} class="text-graphite hover:text-copper no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige">{cv.personal.email}</a></p>
             <p>&copy; {new Date().getFullYear()} All rights reserved.</p>
           </div>
         </div>
