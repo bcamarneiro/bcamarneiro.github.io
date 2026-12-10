@@ -3,11 +3,11 @@
     "name": "Bruno Camarneiro",
     "title": "Frontend Engineering Leader",
     "email": "bruno@camarneiro.com",
-    "location": "Porto, Portugal | Open to Remote Roles",
+    "location": "Porto, Portugal | Open to remote roles, full-time or contract (B2B)",
     "linkedin": "https://linkedin.com/in/brunocamarneiro",
     "github": "https://github.com/bcamarneiro"
   },
-  "summary": "Frontend Engineering Leader with 10+ years of experience (6 working remotely) building and scaling web applications across e-commerce, IoT, Web3, AI, and sustainability platforms, including enterprise, high-traffic consumer applications for international clients. Delivered 4+ micro-frontend modules, improved Lighthouse scores from 30 to 90+, and reduced LCP by 74% (9.5s to 2.5s) on production systems supporting revenue-generating products. Mentored engineers and led senior-level technical communication across cross-functional teams, while establishing testing frameworks achieving 80% unit coverage and modernizing legacy architectures to reduce defects and complexity across distributed teams in the US, EU, and LATAM.",
+  "summary": "Tech Lead for the payments team at a global sportswear brand. Frontend Engineering Leader with 10+ years of experience (6 working remotely) building and scaling web applications across e-commerce, IoT, Web3, AI, and sustainability platforms, including enterprise, high-traffic consumer applications for international clients. Delivered 4+ micro-frontend modules, improved Lighthouse scores from 30 to 90+, and reduced LCP by 74% (9.5s to 2.5s) on production systems supporting revenue-generating products. Mentored engineers and led senior-level technical communication across cross-functional teams, while establishing testing frameworks achieving 80% unit coverage and modernizing legacy architectures to reduce defects and complexity across distributed teams in the US, EU, and LATAM.",
   "experience": [
     {
       "id": "exp-0",
@@ -19,8 +19,11 @@
       "description": "Tech lead of the payments engineering team (about 12 people), supporting the checkout team.",
       "achievements": [
         "Coordinate PrimeIT's consultant teams at the client and mentor consultants.",
+        "Unblock the team, review code, clarify test scenarios with QA, and handle organisational requests so the team can focus on delivery.",
+        "Led CI cost and speed improvements: jobs that ran on every push moved to on-demand runs, caching between steps, unit tests split across workers, and fail-fast; presented the results to a wider engineering audience.",
+        "After a production incident, planned end-to-end test coverage for every market and payment method, prioritised by impact.",
         "Maintain an AI toolkit repository used by the client's developers.",
-        "Write ADRs and CI cost and performance analyses, and work on improving the client's CI."
+        "Write ADRs and CI cost and performance analyses."
       ],
       "skills": ["Technical Leadership", "Payments", "CI/CD", "ADRs", "AI Tooling", "Mentoring"],
       "visibility": ["all"]
