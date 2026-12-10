@@ -19,7 +19,7 @@ const fullTitle = title === 'Home' ? 'Bruno Camarneiro - Frontend Engineering Le
 
 const currentPath = Astro.url.pathname;
 const isActive = (path: string) => path === '/' ? currentPath === '/' : currentPath.startsWith(path);
-const navLinkClass = (path: string) => `font-medium no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige ${isActive(path) ? 'text-ink' : 'text-graphite hover:text-ink'}`;
+const navLinkClass = (path: string) => `inline-flex items-center min-h-11 font-medium no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige ${isActive(path) ? 'text-ink' : 'text-graphite hover:text-ink'}`;
 const navAriaCurrent = (path: string) => isActive(path) ? 'page' : undefined;
 import cv from '../data/cv.json';
 ---
@@ -71,7 +71,7 @@ import cv from '../data/cv.json';
         <a href="/" class="text-ink hover:text-ink no-underline group rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige">
           <span class="font-serif text-lg font-semibold tracking-tight">Bruno Camarneiro</span>
         </a>
-        <ul class="flex items-center gap-8 text-base">
+        <ul class="flex items-center gap-6 sm:gap-8 text-base">
           <li><a href="/" class={navLinkClass('/')} aria-current={navAriaCurrent('/')}>Home</a></li>
           <li><a href="/cv" class={navLinkClass('/cv')} aria-current={navAriaCurrent('/cv')}>CV</a></li>
           {showBlog && <li><a href="/blog" class={navLinkClass('/blog')} aria-current={navAriaCurrent('/blog')}>Blog</a></li>}
@@ -94,7 +94,7 @@ import cv from '../data/cv.json';
             </div>
           </div>
           <div class="text-sm text-graphite space-y-1">
-            <p><a href={`mailto:${cv.personal.email}`} class="text-graphite hover:text-copper no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige">{cv.personal.email}</a></p>
+            <p><a href={`mailto:${cv.personal.email}`} class="inline-flex items-center min-h-11 text-graphite hover:text-copper no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige">{cv.personal.email}</a></p>
             <p>&copy; {new Date().getFullYear()} All rights reserved.</p>
           </div>
         </div>
