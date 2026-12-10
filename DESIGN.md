@@ -11,19 +11,19 @@ typography:
   display:
     fontFamily: "EB Garamond, Playfair Display, Georgia, serif"
     fontSize: "8rem"
-    fontWeight: 300
+    fontWeight: 400
     lineHeight: 0.85
     letterSpacing: "-0.05em"
   headline:
     fontFamily: "EB Garamond, Playfair Display, Georgia, serif"
     fontSize: "3rem"
-    fontWeight: 300
+    fontWeight: 400
     lineHeight: 1.1
     letterSpacing: "-0.025em"
   title:
     fontFamily: "EB Garamond, Playfair Display, Georgia, serif"
     fontSize: "1.875rem"
-    fontWeight: 300
+    fontWeight: 400
     lineHeight: 1.2
     letterSpacing: "-0.025em"
   body:
@@ -124,15 +124,15 @@ A restrained, warm-neutral palette: paper, ink, a mid-dark grey, and one burnt-c
 **Character:** A bookish serif at light weight against a neutral grotesque. Editorial and calm, closer to a printed CV than a tech landing page.
 
 ### Hierarchy
-- **Display** (light 300 in the hero; 3.75rem, 6rem at md, 8rem at lg; line-height 0.85, tracking -0.05em): The hero name, split over two lines.
-- **Headline** (light 300, 2.25rem, 3rem at md, serif, tight tracking): Section titles such as "Expertise" and the CV page title.
-- **Title** (light 300, 1.5rem to 1.875rem, serif): Expertise item titles and the hero job title line (sans, 1.5rem to 1.875rem, light).
+- **Display** (regular 400 in the hero; 3.75rem, 6rem at md, 8rem at lg; line-height 0.85, tracking -0.05em): The hero name, split over two lines.
+- **Headline** (regular 400, 2.25rem, 3rem at md, serif, tight tracking): Section titles such as "Expertise" and the CV page title.
+- **Title** (regular 400, 1.5rem to 1.875rem, serif): Expertise item titles and the hero job title line (sans, 1.5rem to 1.875rem, light).
 - **Body** (Inter 400, 1rem, 1.125rem at md, leading relaxed; descriptive paragraphs 1.25rem light, max about 42rem): Reading text. Keep measures near 65 to 75ch.
 - **Label** (Inter 400 to 500, 0.875rem): Stat captions, dates, metadata, chips.
 - **Ordinal** (JetBrains Mono, 3.75rem, copper): The 01, 02, 03 markers.
 
 ### Named Rules
-**The Light Serif Rule.** Large serif headings are light (300) with tight tracking; weight is saved for the CV's small headings (medium).
+**The Regular Serif Rule.** Large serif headings are regular (400, the lightest weight EB Garamond ships) with tight tracking; weight is saved for the CV's small headings (medium).
 
 ## Layout
 
@@ -180,7 +180,7 @@ Mostly square and typographic. Cards use gently curved 8px corners (`rounded-lg`
 - **Do** keep beige as the ground and ink for text; use graphite for secondary copy.
 - **Do** use copper for a few focal points only, at the AA-safe value #9F5A3D.
 - **Do** separate sections with a 1px 10% ink hairline and large vertical padding.
-- **Do** keep headings in EB Garamond, light weight, tight tracking.
+- **Do** keep headings in EB Garamond, regular weight (400; EB Garamond has no 300), tight tracking.
 - **Do** show a 2px ink focus ring (2px beige offset) on every interactive element.
 - **Do** write copy without em dashes.
 
