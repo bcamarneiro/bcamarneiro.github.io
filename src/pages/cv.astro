@@ -183,7 +183,21 @@ function calculateDuration(start: string, end: string | null): string {
           // Weight: the 3 most recent roles lead, roles started before 2017 are condensed.
           const tier = index < 3 ? 'recent' : parseInt(exp.startDate.slice(0, 4)) < 2017 ? 'older' : 'middle';
           const isOlder = tier === 'older';
+          // Consecutive roles through the same consultancy: caption above the first one of the run.
+          const via = (e: typeof exp) => e.company.match(/\(via ([^)]+)\)/)?.[1];
+          const consultancy = via(exp);
+          let groupCaption = '';
+          if (consultancy && via(experience[index - 1] ?? {company: ''} as typeof exp) !== consultancy) {
+            const run = [exp];
+            for (let i = index + 1; i < experience.length && via(experience[i]) === consultancy; i++) run.push(experience[i]);
+            if (run.length > 1) {
+              const since = run.map(r => r.startDate).sort()[0];
+              groupCaption = `Consulting engagements via ${consultancy}, since ${formatDate(since)}`;
+            }
+          }
           return (
+          <>
+          {groupCaption && <p class="text-sm text-graphite mb-4 -mt-2">{groupCaption}</p>}
           <article class={`last:mb-0 ${isOlder ? 'mb-6' : 'mb-12'}`}>
             <div class={`flex flex-col md:flex-row md:justify-between md:items-start gap-2 ${isOlder ? 'mb-2' : 'mb-3'}`}>
               <div>
@@ -216,6 +230,7 @@ function calculateDuration(start: string, end: string | null): string {
               </div>
             )}
           </article>
+          </>
           );
         })}
       </div>
