@@ -254,7 +254,7 @@
         "Support for 4+ job-board platforms (Greenhouse, Lever, Workable, BambooHR)",
         "Probe of the reliability, scalability, and limits of Claude-generated code in a production-style system"
       ],
-      "visibility": ["all"]
+      "visibility": ["hidden"]
     },
     {
       "id": "proj-2",
