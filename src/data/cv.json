@@ -22,7 +22,10 @@
         "Unblock the team, review code, clarify test scenarios with QA, and handle organisational requests so the team can focus on delivery.",
         "Led CI cost and speed improvements: jobs that ran on every push moved to on-demand runs, caching between steps, unit tests split across workers, and fail-fast. Weekly CI usage dropped by about 40% and the wait for a PR check halved at the same cost; presented the results to a wider engineering audience.",
         "After a production incident, delivered end-to-end tests that check the offered payment methods in all 34 markets, running daily in staging.",
-        "Set up payments alerting and replaced day-over-day alerts with a 7-day baseline, validated by back-testing.",
+        "Set up payments alerting, including dashboards and alerts for buy-now-pay-later capture failures, and replaced day-over-day alerts with a 7-day baseline, validated by back-testing.",
+        "Work across a multi-provider, multi-market checkout: cards with 3DS, wallets (Apple Pay, Google Pay, PayPal), buy-now-pay-later and local methods (UPI, BLIK, Bancontact).",
+        "Hardened the PayPal App Switch flow against duplicate captures with idempotent capture and safe recovery.",
+        "Implemented the consumer-credit pre-contract (SECCI) flow for invoice payments in one EU market, across the storefront, API and commerce platform.",
         "Maintain an AI toolkit repository used by the client's contracted development team.",
         "Write ADRs and CI cost and performance analyses."
       ],
