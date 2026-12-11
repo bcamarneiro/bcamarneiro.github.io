@@ -4,6 +4,8 @@ import cvData from '../data/cv.json';
 import type { CVData } from '../types/cv';
 
 const cv = cvData as CVData;
+// Roles marked "hidden" in cv.json stay out of the page (and so out of the PDF, which is printed from it)
+const experience = cv.experience.filter(e => !e.visibility?.includes('hidden'));
 
 // Structured Data for CV page
 const structuredData = {
@@ -40,7 +42,7 @@ const structuredData = {
       "proficiencyLevel": "Fluent"
     }
   ],
-  "hasOccupation": cv.experience.slice(0, 3).map(exp => ({
+  "hasOccupation": experience.slice(0, 3).map(exp => ({
     "@type": "OrganizationRole",
     "roleName": exp.title,
     "startDate": exp.startDate,
@@ -176,7 +178,7 @@ function calculateDuration(start: string, end: string | null): string {
     <section class="mb-16">
       <h2 class="text-2xl font-normal mb-6 pb-2 border-b border-ink/10">Experience</h2>
       <div class="flex flex-col">
-        {cv.experience.map((exp, index) => {
+        {experience.map((exp, index) => {
           // Weight: the 3 most recent roles lead, roles started before 2017 are condensed.
           const tier = index < 3 ? 'recent' : parseInt(exp.startDate.slice(0, 4)) < 2017 ? 'older' : 'middle';
           const isOlder = tier === 'older';
