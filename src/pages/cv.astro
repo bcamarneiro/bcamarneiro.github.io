@@ -4,6 +4,8 @@ import cvData from '../data/cv.json';
 import type { CVData } from '../types/cv';
 
 const cv = cvData as CVData;
+// Roles marked "hidden" in cv.json stay out of the page (and so out of the PDF, which is printed from it)
+const experience = cv.experience.filter(e => !e.visibility?.includes('hidden'));
 
 // Structured Data for CV page
 const structuredData = {
@@ -40,7 +42,7 @@ const structuredData = {
       "proficiencyLevel": "Fluent"
     }
   ],
-  "hasOccupation": cv.experience.slice(0, 3).map(exp => ({
+  "hasOccupation": experience.slice(0, 3).map(exp => ({
     "@type": "OrganizationRole",
     "roleName": exp.title,
     "startDate": exp.startDate,
@@ -92,12 +94,12 @@ function calculateDuration(start: string, end: string | null): string {
   <div class="container-narrow py-16">
     <!-- Header -->
     <header class="mb-16 pb-8 border-b border-ink/10">
-      <h1 class="text-4xl md:text-5xl font-light mb-4">{cv.personal.name}</h1>
+      <h1 class="text-4xl md:text-5xl font-normal mb-4">{cv.personal.name}</h1>
       <p class="text-xl md:text-2xl text-copper mb-6">{cv.personal.title}</p>
 
-      <div class="flex flex-wrap gap-4 text-graphite">
+      <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-x-6 gap-y-1 sm:gap-y-2 text-graphite">
         {cv.personal.location && (
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 min-h-11 print:min-h-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
@@ -106,7 +108,7 @@ function calculateDuration(start: string, end: string | null): string {
           </div>
         )}
 
-        <a href={`mailto:${cv.personal.email}`} class="flex items-center gap-2 no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm">
+        <a href={`mailto:${cv.personal.email}`} class="flex items-center gap-2 min-h-11 print:min-h-0 no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
           </svg>
@@ -114,7 +116,7 @@ function calculateDuration(start: string, end: string | null): string {
         </a>
 
         {cv.personal.linkedin && (
-          <a href={cv.personal.linkedin} class="flex items-center gap-2 no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm" target="_blank" rel="noopener noreferrer">
+          <a href={cv.personal.linkedin} class="flex items-center gap-2 min-h-11 print:min-h-0 no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm" target="_blank" rel="noopener noreferrer">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
             </svg>
@@ -123,7 +125,7 @@ function calculateDuration(start: string, end: string | null): string {
         )}
 
         {cv.personal.github && (
-          <a href={cv.personal.github} class="flex items-center gap-2 no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm" target="_blank" rel="noopener noreferrer">
+          <a href={cv.personal.github} class="flex items-center gap-2 min-h-11 print:min-h-0 no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm" target="_blank" rel="noopener noreferrer">
             <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
             </svg>
@@ -133,7 +135,7 @@ function calculateDuration(start: string, end: string | null): string {
         <a
           href="/cv.pdf"
           download="Bruno_Camarneiro_CV.pdf"
-          class="flex items-center gap-2 no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm"
+          class="flex items-center gap-2 min-h-11 print:min-h-0 no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm"
         >
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4"/>
@@ -145,13 +147,13 @@ function calculateDuration(start: string, end: string | null): string {
 
     <!-- Summary -->
     <section class="mb-16">
-      <h2 class="text-2xl font-light mb-6 pb-2 border-b border-ink/10">Professional Summary</h2>
-      <p class="text-lg text-graphite leading-relaxed">{cv.summary}</p>
+      <h2 class="text-2xl font-normal mb-6 pb-2 border-b border-ink/10">Professional Summary</h2>
+      <p class="text-lg text-graphite leading-relaxed max-w-[70ch] text-pretty">{cv.summary}</p>
     </section>
 
     <!-- Key Achievements -->
     <section class="mb-16">
-      <h2 class="text-2xl font-light mb-6 pb-2 border-b border-ink/10">Key Achievements</h2>
+      <h2 class="text-2xl font-normal mb-6 pb-2 border-b border-ink/10">Key Achievements</h2>
       <div class="grid md:grid-cols-2 gap-6">
         <div class="bg-beige/50 border border-ink/10 rounded-lg p-6">
           <h3 class="text-lg font-medium text-copper mb-2">Performance Engineering</h3>
@@ -174,14 +176,18 @@ function calculateDuration(start: string, end: string | null): string {
 
     <!-- Experience -->
     <section class="mb-16">
-      <h2 class="text-2xl font-light mb-6 pb-2 border-b border-ink/10">Experience</h2>
-      <div class="space-y-12">
-        {cv.experience.map((exp) => (
-          <article>
-            <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-3">
+      <h2 class="text-2xl font-normal mb-6 pb-2 border-b border-ink/10">Experience</h2>
+      <div class="flex flex-col">
+        {experience.map((exp, index) => {
+          // Weight: the 3 most recent roles lead, roles started before 2017 are condensed.
+          const tier = index < 3 ? 'recent' : parseInt(exp.startDate.slice(0, 4)) < 2017 ? 'older' : 'middle';
+          const isOlder = tier === 'older';
+          return (
+          <article class={`last:mb-0 ${isOlder ? 'mb-6' : 'mb-12'}`}>
+            <div class={`flex flex-col md:flex-row md:justify-between md:items-start gap-2 ${isOlder ? 'mb-2' : 'mb-3'}`}>
               <div>
-                <h3 class="text-xl font-medium">{exp.title}</h3>
-                <p class="text-copper">{exp.company} · {exp.location}</p>
+                <h3 class={`font-medium ${tier === 'recent' ? 'text-2xl' : isOlder ? 'text-base' : 'text-xl'}`}>{exp.title}</h3>
+                <p class={`text-copper ${isOlder ? 'text-sm' : ''}`}>{exp.company} · {exp.location}</p>
               </div>
               <div class="text-graphite text-sm whitespace-nowrap">
                 <p>{formatDate(exp.startDate)} - {formatDate(exp.endDate)}</p>
@@ -189,10 +195,10 @@ function calculateDuration(start: string, end: string | null): string {
               </div>
             </div>
 
-            <p class="text-graphite mb-4">{exp.description}</p>
+            <p class={`text-graphite ${isOlder ? 'mb-2 text-sm' : 'mb-4'}`}>{exp.description}</p>
 
             {exp.achievements.length > 0 && (
-              <ul class="list-disc list-inside space-y-2 mb-4 text-graphite">
+              <ul class={`list-disc list-inside text-graphite ${isOlder ? 'space-y-1 mb-2 text-sm' : 'space-y-2 mb-4'}`}>
                 {exp.achievements.map((achievement) => (
                   <li>{achievement}</li>
                 ))}
@@ -200,22 +206,23 @@ function calculateDuration(start: string, end: string | null): string {
             )}
 
             {exp.skills.length > 0 && (
-              <div class="flex flex-wrap gap-2">
+              <div class={`flex flex-wrap ${isOlder ? 'gap-1.5' : 'gap-2'}`}>
                 {exp.skills.map((skill) => (
-                  <span class="px-3 py-1 bg-ink/5 text-sm text-graphite rounded-full">
+                  <span class={`bg-ink/5 text-graphite rounded-full ${isOlder ? 'px-2 py-0.5 text-xs' : 'px-3 py-1 text-sm'}`}>
                     {skill}
                   </span>
                 ))}
               </div>
             )}
           </article>
-        ))}
+          );
+        })}
       </div>
     </section>
 
     <!-- Skills -->
     <section class="mb-16">
-      <h2 class="text-2xl font-light mb-6 pb-2 border-b border-ink/10">Skills</h2>
+      <h2 class="text-2xl font-normal mb-6 pb-2 border-b border-ink/10">Skills</h2>
       <div class="space-y-6">
         {cv.skills.technical.map((category) => (
           <div>
@@ -247,7 +254,7 @@ function calculateDuration(start: string, end: string | null): string {
 
     <!-- Education -->
     <section class="mb-16">
-      <h2 class="text-2xl font-light mb-6 pb-2 border-b border-ink/10">Education</h2>
+      <h2 class="text-2xl font-normal mb-6 pb-2 border-b border-ink/10">Education</h2>
       <div class="space-y-8">
         {cv.education.map((edu) => (
           <article>
@@ -280,7 +287,7 @@ function calculateDuration(start: string, end: string | null): string {
     <!-- Certifications (optional) -->
     {cv.certifications && cv.certifications.length > 0 && (
       <section class="mb-16">
-        <h2 class="text-2xl font-light mb-6 pb-2 border-b border-ink/10">Certifications</h2>
+        <h2 class="text-2xl font-normal mb-6 pb-2 border-b border-ink/10">Certifications</h2>
         <div class="space-y-6">
           {cv.certifications.map((cert) => (
             <article>
@@ -312,20 +319,20 @@ function calculateDuration(start: string, end: string | null): string {
     <!-- Projects (optional) -->
     {cv.projects && cv.projects.length > 0 && (
       <section class="mb-16">
-        <h2 class="text-2xl font-light mb-6 pb-2 border-b border-ink/10">Projects</h2>
+        <h2 class="text-2xl font-normal mb-6 pb-2 border-b border-ink/10">Projects</h2>
         <div class="space-y-8">
           {cv.projects.map((project) => (
             <article>
               <div class="flex items-start justify-between gap-4 mb-3">
                 <h3 class="text-xl font-medium">{project.name}</h3>
-                <div class="flex gap-2">
+                <div class="flex gap-1 -mt-3 -mr-2">
                   {project.url && (
-                    <a href={project.url} class="text-copper hover:text-ink transition-colors no-underline text-sm" target="_blank" rel="noopener noreferrer">
+                    <a href={project.url} class="inline-flex items-center min-h-11 print:min-h-0 px-2 text-copper hover:text-ink transition-colors no-underline text-sm" target="_blank" rel="noopener noreferrer">
                       Live <span aria-hidden="true">→</span>
                     </a>
                   )}
                   {project.github && (
-                    <a href={project.github} class="text-copper hover:text-ink transition-colors no-underline text-sm" target="_blank" rel="noopener noreferrer">
+                    <a href={project.github} class="inline-flex items-center min-h-11 print:min-h-0 px-2 text-copper hover:text-ink transition-colors no-underline text-sm" target="_blank" rel="noopener noreferrer">
                       Code <span aria-hidden="true">→</span>
                     </a>
                   )}
@@ -358,7 +365,7 @@ function calculateDuration(start: string, end: string | null): string {
     <!-- Languages (optional) -->
     {cv.languages && cv.languages.length > 0 && (
       <section class="mb-16">
-        <h2 class="text-2xl font-light mb-6 pb-2 border-b border-ink/10">Languages</h2>
+        <h2 class="text-2xl font-normal mb-6 pb-2 border-b border-ink/10">Languages</h2>
         <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
           {cv.languages.map((lang) => (
             <div>
@@ -370,12 +377,21 @@ function calculateDuration(start: string, end: string | null): string {
       </section>
     )}
 
-    <!-- Download/Print Buttons -->
-    <div class="flex justify-center gap-4 pt-8 border-t border-ink/10">
+    <!-- Closing contact + Download -->
+    <div class="pt-8 border-t border-ink/10 flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h2 class="text-2xl font-normal mb-2">Get in touch</h2>
+        <div class="flex flex-col sm:flex-row sm:flex-wrap gap-x-6">
+          <a href={`mailto:${cv.personal.email}`} class="inline-flex items-center min-h-11 text-lg no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm text-ink">{cv.personal.email}</a>
+          {cv.personal.linkedin && (
+            <a href={cv.personal.linkedin} class="inline-flex items-center min-h-11 text-lg no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm text-graphite" target="_blank" rel="noopener noreferrer">LinkedIn <span class="ml-1" aria-hidden="true">→</span></a>
+          )}
+        </div>
+      </div>
       <a
         href="/cv.pdf"
         download="Bruno_Camarneiro_CV.pdf"
-        class="px-6 py-3 bg-ink text-beige rounded-lg hover:bg-ink/90 transition-colors font-medium no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige"
+        class="inline-flex items-center min-h-11 px-6 py-3 bg-ink text-beige rounded-lg hover:bg-ink/90 transition-colors font-medium no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige"
       >
         Download PDF
       </a>

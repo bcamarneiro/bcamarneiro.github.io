@@ -19,7 +19,7 @@ const fullTitle = title === 'Home' ? 'Bruno Camarneiro - Frontend Engineering Le
 
 const currentPath = Astro.url.pathname;
 const isActive = (path: string) => path === '/' ? currentPath === '/' : currentPath.startsWith(path);
-const navLinkClass = (path: string) => `font-medium no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige ${isActive(path) ? 'text-ink' : 'text-graphite hover:text-ink'}`;
+const navLinkClass = (path: string) => `inline-flex items-center min-h-11 font-medium no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige ${isActive(path) ? 'text-ink' : 'text-graphite hover:text-ink'}`;
 const navAriaCurrent = (path: string) => isActive(path) ? 'page' : undefined;
 import cv from '../data/cv.json';
 ---
@@ -60,6 +60,11 @@ import cv from '../data/cv.json';
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
 
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" />
+
     <title>{fullTitle}</title>
   </head>
   <body class="min-h-screen flex flex-col">
@@ -68,10 +73,10 @@ import cv from '../data/cv.json';
     </a>
     <header class="sticky top-0 z-50 bg-beige/95 backdrop-blur-sm border-b border-ink/10">
       <nav aria-label="Main navigation" class="container-wide py-6 flex items-center justify-between">
-        <a href="/" class="text-ink hover:text-ink no-underline group rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige">
+        <a href="/" class="inline-flex items-center min-h-11 text-ink hover:text-ink no-underline group rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige">
           <span class="font-serif text-lg font-semibold tracking-tight">Bruno Camarneiro</span>
         </a>
-        <ul class="flex items-center gap-8 text-base">
+        <ul class="flex items-center gap-6 sm:gap-8 text-base">
           <li><a href="/" class={navLinkClass('/')} aria-current={navAriaCurrent('/')}>Home</a></li>
           <li><a href="/cv" class={navLinkClass('/cv')} aria-current={navAriaCurrent('/cv')}>CV</a></li>
           {showBlog && <li><a href="/blog" class={navLinkClass('/blog')} aria-current={navAriaCurrent('/blog')}>Blog</a></li>}
@@ -87,15 +92,15 @@ import cv from '../data/cv.json';
       <div class="container-wide">
         <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-8">
           <div class="flex items-center gap-4">
-            <img src="/logo.png" alt="BC Logo" class="w-12 h-12 object-contain" />
+            <img src="/logo.png" alt="" class="w-12 h-12 object-contain" />
             <div>
               <p class="font-serif font-semibold">Bruno Camarneiro</p>
               <p class="text-sm text-graphite">Frontend Engineering Leader</p>
             </div>
           </div>
           <div class="text-sm text-graphite space-y-1">
-            <p><a href={`mailto:${cv.personal.email}`} class="text-graphite hover:text-copper no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige">{cv.personal.email}</a></p>
-            <p>&copy; {new Date().getFullYear()} All rights reserved.</p>
+            <p><a href={`mailto:${cv.personal.email}`} class="inline-flex items-center min-h-11 text-graphite hover:text-copper no-underline rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige">{cv.personal.email}</a></p>
+            <p>&copy; {new Date().getFullYear()} Bruno Camarneiro. All rights reserved.</p>
           </div>
         </div>
       </div>
