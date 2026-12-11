@@ -56,7 +56,7 @@ const structuredData = {
 };
 ---
 
-<BaseLayout title="Home" description="Bruno Camarneiro - Frontend Engineering Leader with 10+ years building scalable web applications for international clients. Expert in React, Next.js, TypeScript, and distributed team leadership. Open to remote roles across US, EU, and LATAM time zones.">
+<BaseLayout title="Home" description={`${cv.personal.title} based in Porto, Portugal. Open to remote, full-time or contract (B2B) work.`}>
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
   <!-- Hero Section -->
   <section class="flex items-center relative overflow-hidden">
