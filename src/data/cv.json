@@ -20,8 +20,9 @@
       "achievements": [
         "Coordinate PrimeIT's consultant teams at the client and mentor consultants.",
         "Unblock the team, review code, clarify test scenarios with QA, and handle organisational requests so the team can focus on delivery.",
-        "Led CI cost and speed improvements: jobs that ran on every push moved to on-demand runs, caching between steps, unit tests split across workers, and fail-fast; presented the results to a wider engineering audience.",
-        "After a production incident, planned end-to-end test coverage for every market and payment method, prioritised by impact.",
+        "Led CI cost and speed improvements: jobs that ran on every push moved to on-demand runs, caching between steps, unit tests split across workers, and fail-fast. Weekly CI usage dropped by about 40% and the wait for a PR check halved at the same cost; presented the results to a wider engineering audience.",
+        "After a production incident, delivered end-to-end tests that check the offered payment methods in all 34 markets, running daily in staging.",
+        "Set up payments alerting and replaced day-over-day alerts with a 7-day baseline, validated by back-testing.",
         "Maintain an AI toolkit repository used by the client's developers.",
         "Write ADRs and CI cost and performance analyses."
       ],
@@ -253,7 +254,7 @@
         "Support for 4+ job-board platforms (Greenhouse, Lever, Workable, BambooHR)",
         "Probe of the reliability, scalability, and limits of Claude-generated code in a production-style system"
       ],
-      "visibility": ["all"]
+      "visibility": ["hidden"]
     },
     {
       "id": "proj-2",
