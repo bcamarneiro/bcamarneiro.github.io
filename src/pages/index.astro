@@ -14,6 +14,9 @@ const hasPosts = publishedPosts.length > 0;
 // Years of experience: taken from the CV summary ("10+ years") so the stat and the text always match
 const yearsOfExperience = cv.summary.match(/(\d+)\+\s*years/)?.[1] ?? '';
 const currentRole = cv.experience[0];
+const featuredProjects = ['Debaixo d\'olho', 'Fleek Agents Chatbox Widget']
+  .map(name => cv.projects?.find(p => p.name === name))
+  .filter((p): p is NonNullable<typeof p> => !!p && !p.visibility?.includes('hidden'));
 
 // Structured Data for SEO
 const structuredData = {
@@ -53,7 +56,7 @@ const structuredData = {
 };
 ---
 
-<BaseLayout title="Home" description="Bruno Camarneiro - Frontend Engineering Leader with 10+ years building scalable web applications for international clients. Expert in React, Next.js, TypeScript, and distributed team leadership. Open to remote roles across US, EU, and LATAM time zones.">
+<BaseLayout title="Home" description={`${cv.personal.title} based in Porto, Portugal. Open to remote, full-time or contract (B2B) work.`}>
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
   <!-- Hero Section -->
   <section class="flex items-center relative overflow-hidden">
@@ -125,8 +128,7 @@ const structuredData = {
         <!-- Summary -->
         <div class="pt-8 md:pt-10 border-t border-ink/10 max-w-3xl">
           <p class="text-xl md:text-2xl text-graphite/90 leading-relaxed font-light">
-            Extensive experience building scalable web applications for international clients.
-            Leading engineering teams and implementing micro-frontend systems for e-commerce, IoT, and decentralized platforms.
+            I lead a payments team: we cut weekly CI usage by about 40% and halved the wait for a PR check, and I built end-to-end tests for payment methods across 34 markets.
           </p>
         </div>
 
@@ -148,6 +150,37 @@ const structuredData = {
       </div>
     </div>
   </section>
+
+  <!-- Selected Projects -->
+  {featuredProjects.length > 0 && (
+    <section class="py-32 md:py-48 border-t border-ink/10">
+      <div class="container-wide">
+        <div class="max-w-5xl">
+          <h2 class="text-4xl md:text-5xl font-normal mb-16">Selected projects</h2>
+          <div class="grid md:grid-cols-2 gap-8">
+            {featuredProjects.map(project => (
+              <article class="flex flex-col gap-4 p-6 md:p-8 border border-ink/10 rounded-lg">
+                <h3 class="text-2xl md:text-3xl font-normal">{project.name}</h3>
+                <p class="text-lg text-graphite/80 leading-relaxed font-light">{project.description}</p>
+                <div class="mt-auto flex flex-wrap gap-x-6 gap-y-1 pt-2">
+                  {project.url && (
+                    <a href={project.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 text-lg font-light text-ink no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm">
+                      {project.url.includes('npmjs.com') ? 'npm package' : 'Live site'}<span class="ml-2" aria-hidden="true">→</span>
+                    </a>
+                  )}
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 text-lg font-light text-graphite no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm">
+                      GitHub<span class="ml-2" aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
 
   <!-- Expertise Section -->
   <section class="py-32 md:py-48 border-t border-ink/10">

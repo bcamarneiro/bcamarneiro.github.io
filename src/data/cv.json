@@ -22,8 +22,11 @@
         "Unblock the team, review code, clarify test scenarios with QA, and handle organisational requests so the team can focus on delivery.",
         "Led CI cost and speed improvements: jobs that ran on every push moved to on-demand runs, caching between steps, unit tests split across workers, and fail-fast. Weekly CI usage dropped by about 40% and the wait for a PR check halved at the same cost; presented the results to a wider engineering audience.",
         "After a production incident, delivered end-to-end tests that check the offered payment methods in all 34 markets, running daily in staging.",
-        "Set up payments alerting and replaced day-over-day alerts with a 7-day baseline, validated by back-testing.",
-        "Maintain an AI toolkit repository used by the client's developers.",
+        "Set up payments alerting, including dashboards and alerts for buy-now-pay-later capture failures, and replaced day-over-day alerts with a 7-day baseline, validated by back-testing.",
+        "Work across a multi-provider, multi-market checkout: cards with 3DS, wallets (Apple Pay, Google Pay, PayPal), buy-now-pay-later and local methods (UPI, BLIK, Bancontact).",
+        "Hardened the PayPal App Switch flow against duplicate captures with idempotent capture and safe recovery.",
+        "Implemented the consumer-credit pre-contract (SECCI) flow for invoice payments in one EU market, across the storefront, API and commerce platform.",
+        "Maintain an AI toolkit repository used by the client's contracted development team.",
         "Write ADRs and CI cost and performance analyses."
       ],
       "skills": ["Technical Leadership", "Payments", "CI/CD", "ADRs", "AI Tooling", "Mentoring"],
@@ -53,7 +56,7 @@
       "location": "Remote",
       "startDate": "2024-12",
       "endDate": "2025-05",
-      "description": "Built customer-facing UI for a decentralized hosting and AI agents platform. Worked async across US, EU, and LATAM time zones.",
+      "description": "Built customer-facing UI for a decentralized hosting and AI agents platform. Worked async across US, EU, and LATAM time zones. The role ended when the company restructured and let most of the team go.",
       "achievements": [
         "Optimized homepage performance, reducing LCP by 74% (9.5s to 2.5s) and achieving Lighthouse 90+, removing technical SEO barriers and improving user-experience metrics critical for organic growth.",
         "Rebuilt frontend performance architecture by removing GTM bottlenecks, replacing animation libraries, employing lazy loading, and consolidating analytics tooling to support conversion tracking for AI subscriptions.",
