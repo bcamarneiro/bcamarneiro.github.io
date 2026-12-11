@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found" description="This page does not exist.">
+  <section class="container-wide py-24 md:py-40">
+    <div class="max-w-3xl space-y-8">
+      <p class="text-6xl md:text-8xl font-normal tracking-tighter text-copper">404</p>
+      <h1 class="text-3xl md:text-5xl font-normal">Page not found</h1>
+      <a
+        href="/"
+        class="inline-flex items-center min-h-11 px-6 py-3 bg-ink text-beige rounded-lg hover:bg-ink/90 transition-colors font-medium no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige"
+      >
+        Back to home
+      </a>
+    </div>
+  </section>
+</BaseLayout>

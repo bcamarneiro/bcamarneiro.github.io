@@ -11,11 +11,9 @@ const now = new Date();
 const publishedPosts = await getCollection('blog', ({ data }) => !data.draft && new Date(data.publishedAt) <= now);
 const hasPosts = publishedPosts.length > 0;
 
-// Calculate years of experience dynamically
-// First year among the experiences the CV shows (hidden ones don't count)
-const firstJobYear = Math.min(...cv.experience.filter(e => !e.visibility?.includes('hidden')).map(e => parseInt(e.startDate.slice(0, 4))));
-const currentYear = new Date().getFullYear();
-const yearsOfExperience = currentYear - firstJobYear;
+// Years of experience: taken from the CV summary ("10+ years") so the stat and the text always match
+const yearsOfExperience = cv.summary.match(/(\d+)\+\s*years/)?.[1] ?? '';
+const currentRole = cv.experience[0];
 
 // Structured Data for SEO
 const structuredData = {
@@ -75,6 +73,10 @@ const structuredData = {
             <p class="text-2xl md:text-3xl text-graphite font-light">
               {cv.personal.title}
             </p>
+            <p class="mt-4 text-base md:text-lg text-graphite/90 font-light leading-snug">
+              {currentRole.title}, {currentRole.company}
+              <span class="block">{cv.personal.location}</span>
+            </p>
           </div>
         </div>
 
@@ -110,6 +112,13 @@ const structuredData = {
           >
             GitHub
             <span class="group-hover:translate-x-2 transition-transform text-2xl" aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/cv.pdf"
+            class="group inline-flex items-center min-h-11 gap-3 text-lg md:text-xl font-light text-graphite no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm"
+          >
+            Download PDF
+            <span class="group-hover:translate-x-2 transition-transform text-2xl" aria-hidden="true">↓</span>
           </a>
         </div>
 
