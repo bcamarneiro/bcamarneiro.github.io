@@ -23,6 +23,9 @@ const { Content } = await render(post);
       <time class="text-graphite">
         {new Date(post.data.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
       </time>
+      {post.data.updatedAt && (
+        <span class="text-graphite"> · Updated <time>{new Date(post.data.updatedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time></span>
+      )}
     </header>
 
     <div class="prose-custom">
@@ -30,3 +33,61 @@ const { Content } = await render(post);
     </div>
   </article>
 </BaseLayout>
+
+<script>
+  // Diagrams and charts: a ```mermaid block in a post becomes an SVG drawn in the site's own
+  // palette. The library loads only on posts that have one.
+  const blocks = document.querySelectorAll<HTMLElement>('.prose-custom pre[data-language="mermaid"]');
+  if (blocks.length) {
+    const css = getComputedStyle(document.documentElement);
+    const v = (n: string) => css.getPropertyValue(n).trim();
+    const ink = v('--color-ink'), beige = v('--color-beige'), copper = v('--color-copper'),
+      ivory = v('--color-ivory'), graphite = v('--color-graphite');
+    const { default: mermaid } = await import('mermaid');
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: 'base',
+      fontFamily: v('--font-sans'),
+      flowchart: { curve: 'basis', padding: 14, nodeSpacing: 36, rankSpacing: 44, useMaxWidth: true },
+      xyChart: { width: 640, height: 260, chartOrientation: 'horizontal' },
+      themeVariables: {
+        fontSize: '15px',
+        background: 'transparent',
+        primaryColor: ivory, primaryBorderColor: ink, primaryTextColor: ink,
+        secondaryColor: beige, secondaryBorderColor: graphite, secondaryTextColor: ink,
+        tertiaryColor: beige, tertiaryBorderColor: graphite, tertiaryTextColor: ink,
+        lineColor: graphite, textColor: ink, mainBkg: ivory, nodeBorder: ink,
+        clusterBkg: 'transparent', clusterBorder: graphite, edgeLabelBackground: beige,
+        actorBkg: ivory, actorBorder: ink, signalColor: graphite, signalTextColor: ink,
+        noteBkgColor: beige, noteBorderColor: copper, noteTextColor: ink,
+        xyChart: {
+          backgroundColor: 'transparent', titleColor: ink, plotColorPalette: `${copper}, ${ink}, ${graphite}`,
+          xAxisLabelColor: ink, xAxisTitleColor: graphite, xAxisTickColor: graphite, xAxisLineColor: graphite,
+          yAxisLabelColor: graphite, yAxisTitleColor: graphite, yAxisTickColor: graphite, yAxisLineColor: graphite,
+        },
+      },
+    });
+    let n = 0;
+    for (const pre of blocks) {
+      // A left-to-right flow does not fit a phone: there it runs top to bottom.
+      const narrow = (pre.parentElement?.clientWidth ?? 0) < 640;
+      const raw = pre.textContent ?? '';
+      const source = narrow ? raw.replace(/^(\s*(?:flowchart|graph)\s+)LR\b/m, '$1TD') : raw;
+      try {
+        const { svg } = await mermaid.render(`diagram-${n++}`, source);
+        const figure = document.createElement('figure');
+        figure.className = 'diagram';
+        figure.innerHTML = svg;
+        const title = source.match(/^\s*accTitle:\s*(.+)$/m)?.[1];
+        if (title) {
+          const caption = document.createElement('figcaption');
+          caption.textContent = title;
+          figure.append(caption);
+        }
+        pre.replaceWith(figure);
+      } catch {
+        // A diagram that fails to draw stays as its source, which is still readable.
+      }
+    }
+  }
+</script>

@@ -77,6 +77,21 @@
     @apply prose-code:text-ink prose-code:bg-ink/5;
     @apply prose-pre:bg-ink prose-pre:text-ivory;
   }
+
+  /* Diagrams and charts drawn from ```mermaid blocks (see pages/blog/[...slug].astro). */
+  .prose-custom figure.diagram {
+    @apply my-10 border-y border-ink/15 py-6;
+  }
+  .prose-custom figure.diagram svg {
+    @apply mx-auto block h-auto max-w-full;
+  }
+  .prose-custom figure.diagram figcaption {
+    @apply mt-4 text-center text-sm text-graphite font-sans;
+  }
+  /* Before the script runs, the source should not flash as a dark code block. */
+  .prose-custom pre[data-language="mermaid"] {
+    @apply bg-transparent text-graphite text-sm border-y border-ink/15 rounded-none;
+  }
 }
 
 @layer utilities {
