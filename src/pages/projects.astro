@@ -2,7 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import projects from '../data/projects.json';
 
+const LEAD = 2;
 const linkBase = 'inline-flex items-center min-h-11 text-lg font-light no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm';
+const host = (url?: string) => url ? new URL(url).host + (new URL(url).pathname.replace(/\/$/, '')) : '';
 ---
 
 <BaseLayout title="Projects" description="Projects by Bruno Camarneiro, with live links and source code where available.">
@@ -10,30 +12,45 @@ const linkBase = 'inline-flex items-center min-h-11 text-lg font-light no-underl
     <div class="container-wide">
       <div class="max-w-5xl">
         <h1 class="text-4xl md:text-5xl font-normal mb-6">Projects</h1>
-        <p class="text-xl text-graphite/80 leading-relaxed font-light max-w-2xl mb-16">
+        <p class="text-xl text-graphite/80 leading-relaxed font-light max-w-2xl mb-20 md:mb-28">
           Selected projects, with live links and source code where available.
         </p>
-        <div class="grid md:grid-cols-2 gap-8">
-          {projects.map(project => (
-            <article class="flex flex-col gap-4 p-6 md:p-8 border border-ink/10 rounded-lg">
-              <h2 class="text-2xl md:text-3xl font-normal">{project.name}</h2>
-              <p class="text-lg text-graphite/80 leading-relaxed font-light">{project.description}</p>
-              {project.note && <p class="text-base text-graphite/80 font-light">{project.note}</p>}
-              <div class="mt-auto flex flex-wrap gap-x-6 gap-y-1 pt-2">
-                {project.url && (
-                  <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: ${project.url.includes('npmjs.com') ? 'npm package' : 'live site'}`} class={`${linkBase} text-ink`}>
-                    {project.url.includes('npmjs.com') ? 'npm package' : 'Live site'}<span class="ml-2" aria-hidden="true">→</span>
-                  </a>
-                )}
-                {project.repo && (
-                  <a href={project.repo} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: source code`} class={`${linkBase} text-graphite`}>
-                    Source<span class="ml-2" aria-hidden="true">→</span>
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
+
+        <ol class="border-b border-ink/10">
+          {projects.map((project, i) => {
+            const lead = i < LEAD;
+            return (
+              <li class={`border-t border-ink/10 grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-12 gap-y-6 ${lead ? 'py-16 md:py-24' : 'py-10 md:py-12'}`}>
+                <div class="space-y-2">
+                  <h2 class={`font-normal ${lead ? 'text-4xl md:text-5xl' : 'text-2xl md:text-3xl'}`}>{project.name}</h2>
+                  <p class="text-sm text-graphite/70">
+                    {project.url && !project.url.includes('npmjs.com') ? host(project.url) : project.meta}
+                  </p>
+                </div>
+                <div class="space-y-4">
+                  <p class={`text-graphite/80 leading-relaxed font-light max-w-xl ${lead ? 'text-xl' : 'text-lg'}`}>{project.description}</p>
+                  {(project.note || (project.url && !project.url.includes('npmjs.com'))) && (
+                    <p class="text-sm text-graphite/70">
+                      {[project.note, project.url && !project.url.includes('npmjs.com') ? project.meta : null].filter(Boolean).join(' ')}
+                    </p>
+                  )}
+                  <div class="flex flex-wrap gap-x-6 gap-y-1">
+                    {project.url && (
+                      <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: ${project.url.includes('npmjs.com') ? 'npm package' : 'live site'}`} class={`${linkBase} text-ink group`}>
+                        {project.url.includes('npmjs.com') ? 'npm package' : 'Live site'}<span class="ml-2 transition-transform group-hover:translate-x-2" aria-hidden="true">→</span>
+                      </a>
+                    )}
+                    {project.repo && (
+                      <a href={project.repo} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: source code`} class={`${linkBase} text-graphite group`}>
+                        Source<span class="ml-2 transition-transform group-hover:translate-x-2" aria-hidden="true">→</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </div>
     </div>
   </section>
