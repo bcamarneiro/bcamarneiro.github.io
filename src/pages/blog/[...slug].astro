@@ -15,7 +15,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description}>
+<BaseLayout title={post.data.title} description={post.data.description} ogType="article">
   <article class="container-narrow py-16">
     <header class="mb-8">
       <a href="/blog" class="text-sm text-graphite hover:text-copper mb-4 inline-block"><span aria-hidden="true">&larr;</span> Back to blog</a>
