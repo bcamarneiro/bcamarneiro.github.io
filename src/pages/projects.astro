@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import projects from '../data/projects.json';
+
+const linkBase = 'inline-flex items-center min-h-11 text-lg font-light no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm';
+---
+
+<BaseLayout title="Projects" description="Projects by Bruno Camarneiro, with live links and source code where available.">
+  <section class="py-24 md:py-32">
+    <div class="container-wide">
+      <div class="max-w-5xl">
+        <h1 class="text-4xl md:text-5xl font-normal mb-6">Projects</h1>
+        <p class="text-xl text-graphite/80 leading-relaxed font-light max-w-2xl mb-16">
+          Selected projects, with live links and source code where available.
+        </p>
+        <div class="grid md:grid-cols-2 gap-8">
+          {projects.map(project => (
+            <article class="flex flex-col gap-4 p-6 md:p-8 border border-ink/10 rounded-lg">
+              <h2 class="text-2xl md:text-3xl font-normal">{project.name}</h2>
+              <p class="text-lg text-graphite/80 leading-relaxed font-light">{project.description}</p>
+              {project.note && <p class="text-base text-graphite/80 font-light">{project.note}</p>}
+              <div class="mt-auto flex flex-wrap gap-x-6 gap-y-1 pt-2">
+                {project.url && (
+                  <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: ${project.url.includes('npmjs.com') ? 'npm package' : 'live site'}`} class={`${linkBase} text-ink`}>
+                    {project.url.includes('npmjs.com') ? 'npm package' : 'Live site'}<span class="ml-2" aria-hidden="true">→</span>
+                  </a>
+                )}
+                {project.repo && (
+                  <a href={project.repo} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: source code`} class={`${linkBase} text-graphite`}>
+                    Source<span class="ml-2" aria-hidden="true">→</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Impostos",
+    "description": "Portuguese taxes explained in plain language for people on a payroll. Every number comes with the line of law it is taken from, and a simulator shows where a salary goes.",
+    "url": "https://camarneiro.com/impostos/",
+    "repo": "https://github.com/bcamarneiro/impostos",
+    "note": "In Portuguese. Open source (MIT)."
+  },
+  {
+    "name": "Debaixo d'olho",
+    "description": "Open-source civic-tech platform analyzing data for all 230 Portuguese MPs, tracking attendance, legislative activity, district comparisons, and visualized taxpayer costs to improve government transparency.",
+    "url": "https://adamastor-prod.vercel.app",
+    "repo": "https://github.com/bcamarneiro/adamastor"
+  },
+  {
+    "name": "Hoursmith",
+    "description": "Browser-only Jira worklog dashboard for team leads: weekly triage, reports and clean month-end CSV exports. No backend, free to self-host.",
+    "url": "https://hoursmith.io",
+    "repo": "https://github.com/bcamarneiro/hoursmith"
+  },
+  {
+    "name": "Fleek Agents Chatbox Widget",
+    "description": "Embeddable React/TypeScript chat widget for AI agents on the Eliza framework, enabling customer-facing chatbot deployment across external websites.",
+    "url": "https://www.npmjs.com/package/@fleek-platform/agents-chatbox-widget"
+  },
+  {
+    "name": "Equation Virtus AC for Home Assistant",
+    "description": "Home Assistant integration for the Equation Virtus air conditioner (Leroy Merlin / Enki).",
+    "repo": "https://github.com/bcamarneiro/equation-virtus-ac-api"
+  },
+  {
+    "name": "claude-code-rescuetime",
+    "description": "Logs which project and branch you work on in Claude Code to your RescueTime timeline as Highlights. Hook-based, no daemon, standard-library Python.",
+    "repo": "https://github.com/bcamarneiro/claude-code-rescuetime"
+  }
+]
