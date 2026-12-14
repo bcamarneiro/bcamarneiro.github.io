@@ -74,10 +74,11 @@ import cv from '../data/cv.json';
     <header class="sticky top-0 z-50 bg-beige/95 backdrop-blur-sm border-b border-ink/10">
       <nav aria-label="Main navigation" class="container-wide py-6 flex items-center justify-between">
         <a href="/" class="inline-flex items-center min-h-11 text-ink hover:text-ink no-underline group rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige">
-          <span class="font-serif text-lg font-semibold tracking-tight">Bruno Camarneiro</span>
+          <span class="font-serif text-lg font-semibold tracking-tight whitespace-nowrap">Bruno Camarneiro</span>
         </a>
         <ul class="flex items-center gap-6 sm:gap-8 text-base">
-          <li><a href="/" class={navLinkClass('/')} aria-current={navAriaCurrent('/')}>Home</a></li>
+          <li class="hidden sm:block"><a href="/" class={navLinkClass('/')} aria-current={navAriaCurrent('/')}>Home</a></li>
+          <li><a href="/projects" class={navLinkClass('/projects')} aria-current={navAriaCurrent('/projects')}>Projects</a></li>
           <li><a href="/cv" class={navLinkClass('/cv')} aria-current={navAriaCurrent('/cv')}>CV</a></li>
           {showBlog && <li><a href="/blog" class={navLinkClass('/blog')} aria-current={navAriaCurrent('/blog')}>Blog</a></li>}
         </ul>
