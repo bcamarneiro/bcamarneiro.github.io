@@ -344,12 +344,12 @@ function calculateDuration(start: string, end: string | null): string {
                 <div class="flex gap-1 -mt-3 -mr-2">
                   {project.url && (
                     <a href={project.url} class="inline-flex items-center min-h-11 print:min-h-0 px-2 text-copper hover:text-ink transition-colors no-underline text-sm" target="_blank" rel="noopener noreferrer">
-                      Live <span aria-hidden="true">→</span>
+                      Live<span class="sr-only"> {project.name}</span> <span aria-hidden="true">→</span>
                     </a>
                   )}
                   {project.github && (
                     <a href={project.github} class="inline-flex items-center min-h-11 print:min-h-0 px-2 text-copper hover:text-ink transition-colors no-underline text-sm" target="_blank" rel="noopener noreferrer">
-                      Code <span aria-hidden="true">→</span>
+                      Code<span class="sr-only"> {project.name}</span> <span aria-hidden="true">→</span>
                     </a>
                   )}
                 </div>

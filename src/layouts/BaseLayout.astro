@@ -5,6 +5,8 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
 }
 
 // Auto-detect: only show Blog in nav if there's at least one published, non-draft, non-future post.
@@ -12,7 +14,7 @@ const now = new Date();
 const publishedPosts = await getCollection('blog', ({ data }) => !data.draft && new Date(data.publishedAt) <= now);
 const showBlog = publishedPosts.length > 0;
 
-const { title, description = "Bruno Camarneiro - Frontend Engineering Leader with 10+ years building production web applications. Expert in React, Next.js, TypeScript. Remote work specialist across US, EU, and LATAM time zones.", ogImage = "/og-image.png" } = Astro.props;
+const { title, description = "Bruno Camarneiro - Frontend Engineering Leader with 10+ years building production web applications. Expert in React, Next.js, TypeScript. Remote work specialist across US, EU, and LATAM time zones.", ogImage = "/og-image.png", ogType = 'website', noindex = false } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://camarneiro.com');
 const fullTitle = title === 'Home' ? 'Bruno Camarneiro - Frontend Engineering Leader' : `${title} | Bruno Camarneiro`;
@@ -32,16 +34,26 @@ import cv from '../data/cv.json';
     <meta name="description" content={description} />
     <meta name="keywords" content="frontend engineer, react developer, typescript developer, nextjs developer, remote work, US remote jobs, team lead, software engineer, micro-frontends, web performance, distributed teams" />
     <meta name="author" content="Bruno Camarneiro" />
+    {noindex && <meta name="robots" content="noindex" />}
+
+    <!-- Fontes: ligar mais cedo ao Google Fonts (o CSS é importado em global.css) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
     <!-- Canonical URL -->
     <link rel="canonical" href={canonicalURL} />
 
+    <!-- Feed autodiscovery: leitores de feeds e crawlers encontram o RSS a partir de qualquer página -->
+    <link rel="alternate" type="application/rss+xml" title="Bruno Camarneiro | Blog" href="/rss.xml" />
+
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(ogImage, Astro.site || 'https://camarneiro.com')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Bruno Camarneiro" />
     <meta property="og:locale" content="en_US" />
 
