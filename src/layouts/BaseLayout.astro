@@ -5,6 +5,7 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  ogType?: 'website' | 'article';
 }
 
 // Auto-detect: only show Blog in nav if there's at least one published, non-draft, non-future post.
@@ -12,7 +13,7 @@ const now = new Date();
 const publishedPosts = await getCollection('blog', ({ data }) => !data.draft && new Date(data.publishedAt) <= now);
 const showBlog = publishedPosts.length > 0;
 
-const { title, description = "Bruno Camarneiro - Frontend Engineering Leader with 10+ years building production web applications. Expert in React, Next.js, TypeScript. Remote work specialist across US, EU, and LATAM time zones.", ogImage = "/og-image.png" } = Astro.props;
+const { title, description = "Bruno Camarneiro - Frontend Engineering Leader with 10+ years building production web applications. Expert in React, Next.js, TypeScript. Remote work specialist across US, EU, and LATAM time zones.", ogImage = "/og-image.png", ogType = 'website' } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://camarneiro.com');
 const fullTitle = title === 'Home' ? 'Bruno Camarneiro - Frontend Engineering Leader' : `${title} | Bruno Camarneiro`;
@@ -41,7 +42,7 @@ import cv from '../data/cv.json';
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
