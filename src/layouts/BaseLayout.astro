@@ -36,6 +36,9 @@ import cv from '../data/cv.json';
     <!-- Canonical URL -->
     <link rel="canonical" href={canonicalURL} />
 
+    <!-- Feed autodiscovery: leitores de feeds e crawlers encontram o RSS a partir de qualquer página -->
+    <link rel="alternate" type="application/rss+xml" title="Bruno Camarneiro | Blog" href="/rss.xml" />
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
