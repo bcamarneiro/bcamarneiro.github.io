@@ -165,12 +165,12 @@ const structuredData = {
                 <div class="mt-auto flex flex-wrap gap-x-6 gap-y-1 pt-2">
                   {project.url && (
                     <a href={project.url} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 text-lg font-light text-ink no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm">
-                      {project.url.includes('npmjs.com') ? 'npm package' : 'Live site'}<span class="ml-2" aria-hidden="true">→</span>
+                      {project.url.includes('npmjs.com') ? 'npm package' : 'Live site'}<span class="sr-only"> {project.name}</span><span class="ml-2" aria-hidden="true">→</span>
                     </a>
                   )}
                   {project.github && (
                     <a href={project.github} target="_blank" rel="noopener noreferrer" class="inline-flex items-center min-h-11 text-lg font-light text-graphite no-underline hover:text-copper transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige rounded-sm">
-                      GitHub<span class="ml-2" aria-hidden="true">→</span>
+                      GitHub<span class="sr-only"> {project.name}</span><span class="ml-2" aria-hidden="true">→</span>
                     </a>
                   )}
                 </div>
