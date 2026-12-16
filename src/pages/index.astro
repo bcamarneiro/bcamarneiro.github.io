@@ -10,6 +10,9 @@ const cv = cvData as CVData;
 const now = new Date();
 const publishedPosts = await getCollection('blog', ({ data }) => !data.draft && new Date(data.publishedAt) <= now);
 const hasPosts = publishedPosts.length > 0;
+const latestPost = publishedPosts.sort((a, b) =>
+  new Date(b.data.publishedAt).getTime() - new Date(a.data.publishedAt).getTime()
+)[0];
 
 // Years of experience: taken from the CV summary ("10+ years") so the stat and the text always match
 const yearsOfExperience = cv.summary.match(/(\d+)\+\s*years/)?.[1] ?? '';
@@ -238,9 +241,18 @@ const structuredData = {
             </a>
           </div>
 
-          <p class="text-xl text-graphite/70 font-light">
-            Technical articles and insights coming soon.
-          </p>
+          <article class="max-w-3xl">
+            <a
+              href={`/blog/${latestPost.id}`}
+              class="group block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige"
+            >
+              <time datetime={new Date(latestPost.data.publishedAt).toISOString()} class="text-sm text-graphite">
+                {new Date(latestPost.data.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              </time>
+              <h3 class="mt-2 text-2xl md:text-3xl font-normal group-hover:text-copper transition-colors">{latestPost.data.title}</h3>
+              <p class="mt-2 text-lg text-graphite/80 font-light leading-relaxed">{latestPost.data.description}</p>
+            </a>
+          </article>
         </div>
       </div>
     </section>
