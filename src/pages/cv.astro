@@ -322,7 +322,7 @@ function calculateDuration(start: string, end: string | null): string {
               )}
 
               {cert.url && (
-                <a href={cert.url} class="text-copper hover:text-ink transition-colors text-sm" target="_blank" rel="noopener noreferrer">
+                <a href={cert.url} class="text-copper hover:text-ink transition-colors text-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige" target="_blank" rel="noopener noreferrer">
                   View Credential <span aria-hidden="true">→</span>
                 </a>
               )}
@@ -343,12 +343,12 @@ function calculateDuration(start: string, end: string | null): string {
                 <h3 class="text-xl font-medium">{project.name}</h3>
                 <div class="flex gap-1 -mt-3 -mr-2">
                   {project.url && (
-                    <a href={project.url} class="inline-flex items-center min-h-11 print:min-h-0 px-2 text-copper hover:text-ink transition-colors no-underline text-sm" target="_blank" rel="noopener noreferrer">
+                    <a href={project.url} class="inline-flex items-center min-h-11 print:min-h-0 px-2 text-copper hover:text-ink transition-colors no-underline text-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige" target="_blank" rel="noopener noreferrer">
                       Live<span class="sr-only"> {project.name}</span> <span aria-hidden="true">→</span>
                     </a>
                   )}
                   {project.github && (
-                    <a href={project.github} class="inline-flex items-center min-h-11 print:min-h-0 px-2 text-copper hover:text-ink transition-colors no-underline text-sm" target="_blank" rel="noopener noreferrer">
+                    <a href={project.github} class="inline-flex items-center min-h-11 print:min-h-0 px-2 text-copper hover:text-ink transition-colors no-underline text-sm rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige" target="_blank" rel="noopener noreferrer">
                       Code<span class="sr-only"> {project.name}</span> <span aria-hidden="true">→</span>
                     </a>
                   )}
