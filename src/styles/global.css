@@ -88,9 +88,16 @@
   .prose-custom figure.diagram figcaption {
     @apply mt-4 text-center text-sm text-graphite font-sans;
   }
-  /* Before the script runs, the source should not flash as a dark code block. */
+  /* Before the script runs, the source should not flash as a dark code block. Shiki writes the
+     dark background and the token colours inline, and an inline style beats these classes, so
+     the override needs !important. */
   .prose-custom pre[data-language="mermaid"] {
     @apply bg-transparent text-graphite text-sm border-y border-ink/15 rounded-none;
+  }
+  .prose-custom pre[data-language="mermaid"],
+  .prose-custom pre[data-language="mermaid"] span {
+    background-color: transparent !important;
+    color: var(--color-graphite) !important;
   }
 }
 
