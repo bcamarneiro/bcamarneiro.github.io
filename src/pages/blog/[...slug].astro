@@ -15,7 +15,13 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description} ogType="article">
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  publishedTime={new Date(post.data.publishedAt).toISOString()}
+  modifiedTime={post.data.updatedAt ? new Date(post.data.updatedAt).toISOString() : undefined}
+>
   <article class="container-narrow py-16">
     <header class="mb-8">
       <a href="/blog" class="text-sm text-graphite hover:text-copper mb-4 inline-block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige"><span aria-hidden="true">&larr;</span> Back to blog</a>
@@ -24,7 +30,7 @@ const { Content } = await render(post);
         {new Date(post.data.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
       </time>
       {post.data.updatedAt && (
-        <span class="text-graphite"> · Updated <time>{new Date(post.data.updatedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time></span>
+        <span class="text-graphite"> · Updated <time datetime={new Date(post.data.updatedAt).toISOString()}>{new Date(post.data.updatedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</time></span>
       )}
     </header>
 
