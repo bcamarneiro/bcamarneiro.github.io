@@ -6,6 +6,8 @@ interface Props {
   description?: string;
   ogImage?: string;
   ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
   noindex?: boolean;
 }
 
@@ -14,7 +16,7 @@ const now = new Date();
 const publishedPosts = await getCollection('blog', ({ data }) => !data.draft && new Date(data.publishedAt) <= now);
 const showBlog = publishedPosts.length > 0;
 
-const { title, description = "Bruno Camarneiro - Frontend Engineering Leader with 10+ years building production web applications. Expert in React, Next.js, TypeScript. Remote work specialist across US, EU, and LATAM time zones.", ogImage = "/og-image.png", ogType = 'website', noindex = false } = Astro.props;
+const { title, description = "Bruno Camarneiro - Frontend Engineering Leader with 10+ years building production web applications. Expert in React, Next.js, TypeScript. Remote work specialist across US, EU, and LATAM time zones.", ogImage = "/og-image.png", ogType = 'website', publishedTime, modifiedTime, noindex = false } = Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://camarneiro.com');
 const fullTitle = title === 'Home' ? 'Bruno Camarneiro - Frontend Engineering Leader' : `${title} | Bruno Camarneiro`;
@@ -56,6 +58,8 @@ import cv from '../data/cv.json';
     <meta property="og:image:height" content="630" />
     <meta property="og:site_name" content="Bruno Camarneiro" />
     <meta property="og:locale" content="en_US" />
+    {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
