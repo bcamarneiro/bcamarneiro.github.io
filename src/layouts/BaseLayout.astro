@@ -20,6 +20,8 @@ const { title, description = "Bruno Camarneiro - Frontend Engineering Leader wit
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site || 'https://camarneiro.com');
 const fullTitle = title === 'Home' ? 'Bruno Camarneiro - Frontend Engineering Leader' : `${title} | Bruno Camarneiro`;
+// O texto que está dentro de /og-image.png, para quem o lê em vez de o ver
+const ogImageAlt = 'Bruno Camarneiro, Frontend Engineering Leader';
 
 const currentPath = Astro.url.pathname;
 const isActive = (path: string) => path === '/' ? currentPath === '/' : currentPath.startsWith(path);
@@ -56,6 +58,7 @@ import cv from '../data/cv.json';
     <meta property="og:image" content={new URL(ogImage, Astro.site || 'https://camarneiro.com')} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
     <meta property="og:site_name" content="Bruno Camarneiro" />
     <meta property="og:locale" content="en_US" />
     {publishedTime && <meta property="article:published_time" content={publishedTime} />}
@@ -67,6 +70,7 @@ import cv from '../data/cv.json';
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, Astro.site || 'https://camarneiro.com')} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
     <meta name="twitter:creator" content="@brunocamarneiro" />
 
     <!-- Favicons -->
