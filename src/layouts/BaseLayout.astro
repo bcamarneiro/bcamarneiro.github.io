@@ -44,15 +44,15 @@ import cv from '../data/cv.json';
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-    <!-- Canonical URL -->
-    <link rel="canonical" href={canonicalURL} />
+    <!-- Canonical URL: uma página noindex (a 404) não declara uma, porque o endereço dela não existe -->
+    {!noindex && <link rel="canonical" href={canonicalURL} />}
 
     <!-- Feed autodiscovery: leitores de feeds e crawlers encontram o RSS a partir de qualquer página -->
     <link rel="alternate" type="application/rss+xml" title="Bruno Camarneiro | Blog" href="/rss.xml" />
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={ogType} />
-    <meta property="og:url" content={canonicalURL} />
+    {!noindex && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(ogImage, Astro.site || 'https://camarneiro.com')} />
@@ -66,7 +66,7 @@ import cv from '../data/cv.json';
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content={canonicalURL} />
+    {!noindex && <meta name="twitter:url" content={canonicalURL} />}
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, Astro.site || 'https://camarneiro.com')} />
