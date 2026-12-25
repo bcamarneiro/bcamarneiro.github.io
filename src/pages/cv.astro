@@ -43,11 +43,12 @@ const structuredData = {
       "proficiencyLevel": "Fluent"
     }
   ],
+  // A role still running has no end date, so it is left out: the build date is not a leaving date
   "hasOccupation": experience.slice(0, 3).map(exp => ({
     "@type": "OrganizationRole",
     "roleName": exp.title,
     "startDate": exp.startDate,
-    "endDate": exp.endDate || new Date().toISOString().split('T')[0],
+    ...(exp.endDate ? { "endDate": exp.endDate } : {}),
     "worksFor": {
       "@type": "Organization",
       "name": exp.company,
