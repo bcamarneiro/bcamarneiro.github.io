@@ -61,8 +61,8 @@ const structuredData = {
 
 <BaseLayout title="Home" description={`${cv.personal.title} based in Porto, Portugal. Open to remote, full-time or contract (B2B) work.`}>
   <script type="application/ld+json" set:html={JSON.stringify(structuredData)} is:inline />
-  <!-- Hero Section -->
-  <section class="flex items-center relative overflow-hidden">
+  <!-- Hero Section: fills the screen, 100svh minus the sticky header (py-6 + the 44px links, about 92px) -->
+  <section class="flex items-center relative overflow-hidden min-h-[calc(100svh-6rem)]">
     <!-- Animated Background Pattern -->
     <div class="absolute inset-0 -z-10">
       <div class="absolute inset-0 opacity-[0.06] bg-[linear-gradient(to_right,#171614_1px,transparent_1px),linear-gradient(to_bottom,#171614_1px,transparent_1px)] animate-fade-in-pulse" style="background-size: 4rem 4rem; background-position: 25px 50px; mask-image: radial-gradient(ellipse 50% 42% at 50% 0%, #000 70%, transparent 110%);"></div>
