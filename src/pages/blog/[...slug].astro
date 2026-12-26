@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection, render } from 'astro:content';
+import cv from '../../data/cv.json';
 
 export async function getStaticPaths() {
   const now = new Date();
@@ -13,6 +14,25 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+
+// Ficha do artigo para os motores de busca. Tudo vem do frontmatter do post e do cv.json.
+const site = Astro.site ?? 'https://camarneiro.com';
+const postURL = new URL(`/blog/${post.id}/`, site);
+const articleData = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": post.data.title,
+  "description": post.data.description,
+  "url": postURL.href,
+  "mainEntityOfPage": { "@type": "WebPage", "@id": postURL.href },
+  "datePublished": new Date(post.data.publishedAt).toISOString(),
+  ...(post.data.updatedAt ? { "dateModified": new Date(post.data.updatedAt).toISOString() } : {}),
+  "inLanguage": "en",
+  "author": { "@type": "Person", "name": cv.personal.name, "url": site },
+  "publisher": { "@type": "Person", "name": cv.personal.name, "url": site },
+  "image": new URL("/og-image.png", site).href,
+  ...(post.data.tags?.length ? { "keywords": post.data.tags.join(", ") } : {}),
+};
 ---
 
 <BaseLayout
@@ -22,6 +42,7 @@ const { Content } = await render(post);
   publishedTime={new Date(post.data.publishedAt).toISOString()}
   modifiedTime={post.data.updatedAt ? new Date(post.data.updatedAt).toISOString() : undefined}
 >
+  <script type="application/ld+json" set:html={JSON.stringify(articleData)} is:inline />
   <article class="container-narrow py-16">
     <header class="mb-8">
       <a href="/blog/" class="text-sm text-graphite hover:text-copper mb-4 inline-block rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-beige"><span aria-hidden="true">&larr;</span> Back to blog</a>
