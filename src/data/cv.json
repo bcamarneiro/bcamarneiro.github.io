@@ -235,8 +235,8 @@
       "id": "proj-0",
       "name": "Debaixo d'olho",
       "description": "Open-source civic-tech platform analyzing data for all 230 Portuguese MPs, tracking attendance, legislative activity, district comparisons, and visualized taxpayer costs to improve government transparency.",
-      "url": "https://adamastor-prod.vercel.app",
-      "github": "https://github.com/bcamarneiro/adamastor",
+      "url": "https://debaixodolho.pt/",
+      "github": "https://github.com/bcamarneiro/debaixo-dolho",
       "technologies": ["Next.js", "TypeScript", "Claude Code", "Web Scraping"],
       "highlights": [
         "Full-stack web application analyzing public parliamentary data for 230 MPs",

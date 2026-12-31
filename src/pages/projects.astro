@@ -36,13 +36,13 @@ const host = (url?: string) => url ? new URL(url).host + (new URL(url).pathname.
                   )}
                   <div class="flex flex-wrap gap-x-6 gap-y-1">
                     {project.url && (
-                      <a href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: ${project.url.includes('npmjs.com') ? 'npm package' : 'live site'}`} class={`${linkBase} text-ink group`}>
-                        {project.url.includes('npmjs.com') ? 'npm package' : 'Live site'}<span class="ml-2 transition-transform group-hover:translate-x-2" aria-hidden="true">→</span>
+                      <a href={project.url} target="_blank" rel="noopener noreferrer" class={`${linkBase} text-ink group`}>
+                        {project.url.includes('npmjs.com') ? 'npm package' : 'Live site'}<span class="sr-only"> {project.name}</span><span class="ml-2 transition-transform group-hover:translate-x-2" aria-hidden="true">→</span>
                       </a>
                     )}
                     {project.repo && (
-                      <a href={project.repo} target="_blank" rel="noopener noreferrer" aria-label={`${project.name}: source code`} class={`${linkBase} text-graphite group`}>
-                        Source<span class="ml-2 transition-transform group-hover:translate-x-2" aria-hidden="true">→</span>
+                      <a href={project.repo} target="_blank" rel="noopener noreferrer" class={`${linkBase} text-graphite group`}>
+                        Source<span class="sr-only"> {project.name}</span><span class="ml-2 transition-transform group-hover:translate-x-2" aria-hidden="true">→</span>
                       </a>
                     )}
                   </div>
