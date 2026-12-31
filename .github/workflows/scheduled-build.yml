@@ -65,3 +65,12 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  # Vercel only builds on a merge, so future posts need this nudge to go live.
+  vercel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Rebuild on Vercel
+        run: curl -fsS -X POST "$HOOK"
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
