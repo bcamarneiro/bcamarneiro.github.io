@@ -93,7 +93,12 @@ async function generatePDF() {
     process.exit(1);
   }
 
-  const chromePath = findChromePath();
+  // Vercel's build machine has no Chrome: use the one packaged for it.
+  // Its bundled font changes the CV's length; use the system's Liberation Serif, as GitHub does.
+  const chromePath = process.env.VERCEL
+    ? await (await import('@sparticuz/chromium')).default.executablePath()
+    : findChromePath();
+  if (process.env.VERCEL) delete process.env.FONTCONFIG_PATH;
   console.log(`   Using Chrome: ${chromePath}`);
 
   const browser = await puppeteer.launch({

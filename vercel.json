@@ -1,14 +1,29 @@
 {
-  "github": {
-    "silent": false,
-    "autoAlias": true
-  },
-  "git": {
-    "deploymentEnabled": {
-      "master": false
-    }
-  },
-  "buildCommand": "npm run build",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist",
-  "framework": "astro"
+  "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/impostos",
+      "destination": "https://quantopago.pt/",
+      "permanent": true
+    },
+    {
+      "source": "/impostos/(.*)",
+      "destination": "https://quantopago.pt/$1",
+      "permanent": true
+    },
+    {
+      "source": "/cannabis-legalization",
+      "destination": "https://cannabisregulada.pt/",
+      "permanent": true
+    },
+    {
+      "source": "/cannabis-legalization/(.*)",
+      "destination": "https://cannabisregulada.pt/$1",
+      "permanent": true
+    }
+  ]
 }
