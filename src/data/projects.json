@@ -1,8 +1,8 @@
 [
   {
-    "name": "Impostos",
+    "name": "Os teus impostos",
     "description": "Portuguese taxes explained in plain language for people on a payroll. Every number comes with the line of law it is taken from, and a simulator shows where a salary goes.",
-    "url": "https://camarneiro.com/impostos/",
+    "url": "https://quantopago.pt/",
     "repo": "https://github.com/bcamarneiro/impostos",
     "note": "In Portuguese. Open source (MIT).",
     "meta": "Python, 2026"
@@ -10,8 +10,8 @@
   {
     "name": "Debaixo d'olho",
     "description": "Open-source civic-tech platform analyzing data for all 230 Portuguese MPs, tracking attendance, legislative activity, district comparisons, and visualized taxpayer costs to improve government transparency.",
-    "url": "https://adamastor-prod.vercel.app",
-    "repo": "https://github.com/bcamarneiro/adamastor",
+    "url": "https://debaixodolho.pt/",
+    "repo": "https://github.com/bcamarneiro/debaixo-dolho",
     "meta": "TypeScript, 2025"
   },
   {
