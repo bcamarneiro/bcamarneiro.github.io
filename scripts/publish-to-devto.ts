@@ -5,7 +5,9 @@
  * This script publishes blog posts to DEV.to using their API.
  *
  * Usage:
- *   npm run publish:devto <post-slug>
+ *   npm run publish:devto <post-slug>                 creates a draft on DEV.to
+ *   npm run publish:devto <post-slug> -- --publish    publishes it
+ *   npm run publish:devto <post-slug> -- --dry-run    prints what would be sent
  *
  * Environment variables:
  *   DEVTO_API_KEY - Your DEV.to API key (get from https://dev.to/settings/extensions)
@@ -44,8 +46,22 @@ interface DevToResponse {
   published: boolean;
 }
 
-async function publishToDevTo(slug: string) {
-  if (!DEVTO_API_KEY) {
+// DEV.to does not draw mermaid, so each diagram becomes a PNG served by the site
+// (public/blog-diagrams/<slug>-<n>.png, made by scripts/diagrams-to-png.mjs).
+function diagramsToImages(content: string, slug: string): string {
+  let n = 0;
+  return content.replace(/^```mermaid[ \t]*\n([\s\S]*?)^```[ \t]*$/gm, (_, code: string) => {
+    const file = `blog-diagrams/${slug}-${++n}.png`;
+    if (!fs.existsSync(path.join(__dirname, '..', 'public', file))) {
+      throw new Error(`Missing public/${file}: run node scripts/diagrams-to-png.mjs ${slug}`);
+    }
+    const alt = code.match(/accTitle:\s*(.+)/)?.[1].trim() ?? 'Diagram';
+    return `![${alt}](${SITE_URL}/${file})`;
+  });
+}
+
+async function publishToDevTo(slug: string, { publish, dryRun }: { publish: boolean; dryRun: boolean }) {
+  if (!DEVTO_API_KEY && !dryRun) {
     console.error('❌ Error: DEVTO_API_KEY environment variable is required');
     console.log('Get your API key from https://dev.to/settings/extensions');
     process.exit(1);
@@ -62,6 +78,11 @@ async function publishToDevTo(slug: string) {
   const fileContent = fs.readFileSync(postPath, 'utf-8');
   const { data: frontmatter, content } = matter(fileContent);
 
+  if (frontmatter.draft || new Date(frontmatter.publishedAt) > new Date()) {
+    console.error('❌ Error: this post is not live on the site yet, so the canonical URL would be a 404');
+    process.exit(1);
+  }
+
   // Check if already published
   if (frontmatter.crosspost?.devTo?.published) {
     console.log('⚠️  This post is already published to DEV.to');
@@ -71,16 +92,21 @@ async function publishToDevTo(slug: string) {
   }
 
   // Prepare the article for DEV.to
-  const canonicalUrl = frontmatter.canonicalUrl || `${SITE_URL}/blog/${slug}`;
+  const canonicalUrl = frontmatter.canonicalUrl || `${SITE_URL}/blog/${slug}/`; // with the slash, like the canonical on the site
 
   const article: DevToArticle = {
     title: frontmatter.title,
-    body_markdown: content,
-    published: !frontmatter.draft,
-    tags: frontmatter.tags?.slice(0, 4), // DEV.to allows max 4 tags
+    body_markdown: diagramsToImages(content, slug),
+    published: publish,
+    tags: frontmatter.tags?.slice(0, 4).map((t: string) => t.replace(/[^a-z0-9]/gi, '').toLowerCase()), // max 4, letters and digits only
     canonical_url: canonicalUrl,
     description: frontmatter.description,
   };
+
+  if (dryRun) {
+    console.log(JSON.stringify(article, null, 2));
+    return;
+  }
 
   console.log(`📝 Publishing "${frontmatter.title}" to DEV.to...`);
   console.log(`   Canonical URL: ${canonicalUrl}`);
@@ -92,7 +118,7 @@ async function publishToDevTo(slug: string) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'api-key': DEVTO_API_KEY,
+        'api-key': DEVTO_API_KEY!,
       },
       body: JSON.stringify({ article }),
     });
@@ -128,7 +154,8 @@ async function publishToDevTo(slug: string) {
 }
 
 // Main
-const slug = process.argv[2];
+const args = process.argv.slice(2);
+const slug = args.find((a) => !a.startsWith('--'));
 
 if (!slug) {
   console.error('Usage: npm run publish:devto <post-slug>');
@@ -136,4 +163,4 @@ if (!slug) {
   process.exit(1);
 }
 
-publishToDevTo(slug);
+await publishToDevTo(slug, { publish: args.includes('--publish'), dryRun: args.includes('--dry-run') });
