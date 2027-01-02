@@ -44,7 +44,7 @@
         "Owned frontend architecture for 4–5 micro-frontend modules, aligning technical decisions with lead architects to ensure scalable, consistent patterns across legacy and newly built applications.",
         "Mentored engineers on TypeScript patterns, web components, and system design, strengthening technical ownership, code quality, and long-term team capability.",
         "Redesigned the code-review process using a two-tier model, eliminating days-long feedback cycles and improving PR turnaround time, merge velocity, and cross-team collaboration.",
-        "Established automated testing from zero coverage, achieving 80% unit-test coverage and Playwright E2E pipelines, resulting in zero regressions and higher release confidence."
+        "Established automated testing from zero coverage, reaching 80% unit-test coverage, with Playwright E2E tests in the pipeline."
       ],
       "skills": ["Lit", "TypeScript", "Micro-frontends", "Playwright", "Jest", "Team Leadership", "Mentoring", "Code Review"],
       "visibility": ["all"]
@@ -76,7 +76,7 @@
       "description": "Built consumer-facing web applications for a carbon-certificate cashback platform, both as main product and as white-label solutions for partners including ADAC and Allianz.",
       "achievements": [
         "Built a Next.js vehicle submission and tracking platform for Germany's THG-Quote program, supporting enterprise partners including ADAC and Allianz in a regulated, consumer-facing production environment.",
-        "Delivered Lighthouse 90+ performance and WCAG 2.1 AA accessibility across document uploads, status tracking, and payment workflows, ensuring high-quality user experiences for regulated automotive use cases.",
+        "Delivered Lighthouse 90+ performance and WCAG 2.1 AA accessibility across document uploads, status tracking, and payment workflows.",
         "Established frontend testing practices from scratch using Jest and React Testing Library, improving code reliability and long-term maintainability across a growing product codebase.",
         "Strengthened Core Web Vitals and SEO foundations through performance tuning and best-practice implementation to support sustainable discoverability and platform quality."
       ],
@@ -261,9 +261,9 @@
     },
     {
       "id": "proj-2",
-      "name": "Jira Timesheet Report",
+      "name": "Hoursmith",
       "description": "Browser-based Jira timesheet dashboard with calendar visualization, filtering, and CSV export for individual and team reporting. Runs entirely in the browser with no backend required.",
-      "github": "https://github.com/bcamarneiro/jira-timesheet-report",
+      "github": "https://github.com/Future-Sketches/hoursmith",
       "technologies": ["React", "TypeScript", "Zustand", "Rspack", "Vitest", "Playwright", "MSW"],
       "highlights": [
         "Calendar view with monthly worklog visualization and team overview",

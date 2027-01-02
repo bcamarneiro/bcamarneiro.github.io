@@ -18,7 +18,7 @@
     "name": "Hoursmith",
     "description": "Browser-only Jira worklog dashboard for team leads: weekly triage, reports and clean month-end CSV exports. No backend, free to self-host.",
     "url": "https://hoursmith.io",
-    "repo": "https://github.com/bcamarneiro/hoursmith",
+    "repo": "https://github.com/Future-Sketches/hoursmith",
     "meta": "TypeScript, 2025"
   },
   {
